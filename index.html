@@ -1,0 +1,986 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Shop Acc</title>
+
+<style>
+body {
+  font-family: Arial;
+  background: linear-gradient(135deg, #0f172a, #020617);
+  color: white;
+  text-align: center;
+}
+
+/* 🔥 LOGO */
+.logo {
+  margin-top: 20px;
+}
+
+.logo img {
+  width: 120px;   /* chỉnh ở đây nếu muốn to/nhỏ */
+  height: auto;
+}
+
+/* 🔥 NOTICE */
+.notice {
+  background: #1e293b;
+  margin: 10px 20px;
+  padding: 15px;
+  border-radius: 10px;
+  text-align: left;
+}
+
+/* 🔥 MENU */
+.menu {
+  margin: 20px;
+}
+
+.menu button {
+  margin: 5px;
+  padding: 15px 20px;   /* 🔥 to hơn */
+  font-size: 16px;      /* 🔥 chữ to */
+  border: none;
+  border-radius: 8px;
+  background: #334155;
+  color: white;
+  cursor: pointer;
+}
+
+
+.menu button.active {
+  background: #22c55e;
+}
+
+/* 🔥 GRID */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr); /* 🔥 ép 2 ảnh */
+  gap: 15px;
+  padding: 15px;
+}
+@media (min-width: 900px) {
+  .grid {
+    grid-template-columns: repeat(3, 1fr); /* PC = 3 ảnh */
+  }
+}
+/* 🔥 CARD */
+.card {
+  background: #1e293b;
+  padding: 15px;
+  border-radius: 12px;
+  text-align: left;
+  transition: all 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-5px) scale(1.02);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+}
+.card:hover {
+  transform: translateY(-5px) scale(1.02);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+}
+
+.card img {
+  width: 100%;
+  border-radius: 10px;
+}
+.card {
+  border: 1px solid rgba(34,197,94,0.2);
+}
+ 
+.card:hover {
+  border: 1px solid #22c55e;
+}
+
+/* 🔥 BUTTON */
+.btn {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 10px 15px;
+  background: linear-gradient(135deg, #22c55e, #16a34a);
+  color: white;
+  text-decoration: none;
+  border-radius: 8px;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+.btn:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 10px #22c55e;
+}
+.badge {
+  background: #22c55e;
+  padding: 3px 8px;
+  border-radius: 6px;
+  font-size: 12px;
+  float: right;
+}
+.card {
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fadeUp 0.5s forwards;
+}
+
+@keyframes fadeUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.logo img {
+  width: 200px;
+  animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+
+/* 📱 MOBILE (đặt ngoài cùng) */
+@media (max-width: 600px) {
+  .grid {
+    grid-template-columns: 1fr; /* ✅ 1 acc / hàng */
+    gap: 12px;
+    padding: 10px;
+  }
+
+
+  .card {
+    padding: 10px;
+  }
+
+  .card img {
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+  .menu button {
+    width: 45%;
+    font-size: 14px;
+    padding: 12px;
+  }
+}
+.notice {
+  background: linear-gradient(135deg, #7f1d1d, #1e293b);
+  border: 2px solid #ef4444;
+  margin: 20px;
+  padding: 20px;
+  border-radius: 12px;
+  text-align: left;
+  box-shadow: 0 0 15px rgba(239, 68, 68, 0.4);
+  animation: glow 2s infinite alternate;
+}
+
+.notice-title {
+  font-size: 22px;
+  font-weight: bold;
+  color: #f87171;
+  margin-bottom: 10px;
+}
+
+/* ✨ hiệu ứng nhấp nháy nhẹ */
+@keyframes glow {
+  from {
+    box-shadow: 0 0 10px rgba(239, 68, 68, 0.3);
+  }
+  to {
+    box-shadow: 0 0 20px rgba(239, 68, 68, 0.7);
+  }
+}
+
+/* 📌 style list cho đẹp hơn */
+.notice ul {
+  padding-left: 0;
+}
+
+.notice ul li {
+  list-style: none;
+  margin: 8px 0;
+  padding-left: 20px;
+  position: relative;
+}
+
+/* 👉 icon bullet */
+.notice ul li::before {
+  content: "⚡";
+  position: absolute;
+  left: 0;
+}
+
+/* 🔥 link nổi bật */
+.notice a {
+  background: #22c55e;
+  padding: 5px 10px;
+  border-radius: 6px;
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.notice a:hover {
+  background: #16a34a;
+}
+body {
+  font-family: Arial;
+  background: url('images/081523003.jpg') no-repeat center center fixed;
+  background-size: cover;
+  color: white;
+  text-align: center;
+}
+.title-box img {
+  width: 50%;       /* ảnh rộng gần full */
+  max-width: 300px; /* giới hạn cho PC */
+  height: auto;
+  margin-top: 10px;
+
+  border-radius: 12px;
+
+  
+}
+
+.sort-box {
+  margin: 10px 0 20px;
+  text-align: center;
+}
+
+.sort-box select {
+  padding: 10px 15px;
+  border-radius: 8px;
+  border: none;
+  background: #1e293b;
+  color: white;
+  font-size: 15px;
+  cursor: pointer;
+}
+#topBtn {
+  position: fixed;
+  bottom: 20px;
+  right: 15px;
+  z-index: 999;
+
+  background: linear-gradient(135deg, #22c55e, #16a34a);
+  color: white;
+  border: none;
+  border-radius: 50%;
+
+  width: 45px;
+  height: 45px;
+  font-size: 20px;
+
+  cursor: pointer;
+  display: none;
+
+  box-shadow: 0 0 10px rgba(34,197,94,0.6);
+  transition: 0.3s;
+}
+
+#topBtn:hover {
+  transform: scale(1.1);
+}
+
+/* 📱 mobile to hơn chút */
+@media (max-width: 600px) {
+  #topBtn {
+    width: 50px;
+    height: 50px;
+    font-size: 22px;
+  }
+}
+
+</style>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<!-- 🔥 ZOOM IMAGE MODAL -->
+<div id="imgModal" onclick="closeImg()"
+     style="display:none;
+     position:fixed;
+     top:0;left:0;
+     width:100%;height:100%;
+     background:rgba(0,0,0,0.9);
+     justify-content:center;
+     align-items:center;
+     z-index:9999;">
+
+  <img id="modalImg"
+       style="max-width:90%;
+       max-height:90%;
+       border-radius:10px;">
+</div>
+<button id="topBtn" onclick="scrollToTop()">↑</button>
+<body>
+
+<!-- 🔥 LOGO -->
+<div class="logo">
+  <img src="images/logoo.jpg" alt="Logo">
+</div>
+<div class="title-box">
+  <img src="images/hihi.jpg" alt="SHOP ACC HT">
+</div>
+
+<div class="notice">
+  <div class="notice-title">⚠️ CHÚ Ý</div>
+  <ul>
+    <li>Đây là mô hình web cho mọi người xem acc (Ấn vào ảnh để xem rõ hơn)</li>
+    <li>Không thể thanh toán trực tiếp trên web</li>
+    <li>Đối với acc REG: Hình ảnh chỉ mang tính minh họa có thể khác LV và số trận nhưng vẫn có sẵn tướng</li>
+    <li>Mua acc liên hệ Zalo: 0911777747 (Hiếu Thành chung sức Lqmb)</li>
+    <li>Acc cập nhật hằng ngày nhưng có thể sẽ chậm hơn trong box</li>
+    <li>
+      Box shop acc HT:
+      <a href="https://zalo.me/g/haqxqr240" target="_blank">ẤN VÀO ĐÂY</a>
+    </li>
+  </ul>
+</div>
+
+
+<!-- 🔥 MENU -->
+<div class="menu">
+  <button onclick="filterAcc('lienquan', this)">Acc Liên Quân nhiều skin</button>
+  <button onclick="filterAcc('accreg', this)">Acc REG Liên Quân</button>
+  <button onclick="filterAcc('sukien', this)">Làm sự kiện chung sức</button>
+</div>
+<!-- 🔽 SORT -->
+<div class="sort-box">
+  <select onchange="sortAcc(this.value)">
+    <option value="random">🔀 Lọc giá ngẫu nhiên</option>
+    <option value="high">💰 Giá cao → thấp</option>
+    <option value="low">💸 Giá thấp → cao</option>
+  </select>
+</div>
+
+<div class="grid">
+  <!-- sukien chung suc-->
+  <div class="card" data-category="sukien">
+    <img src="images/4b0e0beb-4587-4126-ab9f-2ec79ed06461.png"onclick="openImg(this.src)">
+    <p><b>Giá rương 2s:</b> 40.000 ATM / 50.000 Thẻ cào</p>
+    <p><b>Giá 3 rương :</b> 80.000 ATM / 100.000 Thẻ cào</p>
+    <p><b>Anh em làm sự kiện nhắn ZALO cho mình nhé</b></p>
+    <a class="btn" href="https://zalo.me/0911777747" target="_blank">Liên hệ Zalo</a>
+  </div>
+  
+
+  <!-- alian kỉito-->
+  <div class="card" data-category="lienquan">
+    <img src="images/69f1f92a687bde5dcfe30d9d.jpg"onclick="openImg(this.src)">
+    <p><b>Giá:</b> 700.000 ATM / 840.000 Thẻ cào</p>
+    <p><b>Thông tin acc:</b> Có bảo hành</p>
+    <p><b>Trạng thái acc:</b> Còn</p>
+    <a class="btn" href="https://zalo.me/0911777747" target="_blank">Liên hệ Zalo</a>
+  </div>
+
+  <!-- log baron -->
+  <div class="card" data-category="lienquan">
+    <img src="images/z7768184319622_80c9aed5dd6fdc0e876d442bcae4297d.jpg"onclick="openImg(this.src)">
+    <p><b>Giá:</b> 850.000 ATM / 1.020.000 Thẻ cào</p>
+    <p><b>Thông tin acc:</b> Trắng thông tin</p>
+    <p><b>Trạng thái acc:</b> Còn</p>
+    <a class="btn" href="https://zalo.me/0911777747" target="_blank">Liên hệ Zalo</a>
+  </div>
+
+  <!-- van tết kẹp full elsu -->
+  <div class="card" data-category="lienquan">
+    <img src="images/z7654136937132_cd9ed7a0e2d0ec73af7926ebdd4aaddf.jpg"onclick="openImg(this.src)">
+    <p><b>Giá:</b> 550.000 ATM / 650.000 Thẻ cào</p>
+    <p><b>Thông tin acc:</b> Trắng thông tin</p>
+    <p><b>Trạng thái acc:</b> Còn</p>
+    <a class="btn" href="https://zalo.me/0911777747" target="_blank">Liên hệ Zalo</a>
+  </div>
+  
+  <!-- log tel 3s -->
+  <div class="card" data-category="lienquan">
+    <img src="images/69ca29d52f3798aaa8b4fcdc.jpg"onclick="openImg(this.src)">
+    <p><b>Giá:</b> 300.000 ATM / 350.000 Thẻ cào</p>
+    <p><b>Thông tin acc:</b> Thông tin đẹp</p>
+    <p><b>Trạng thái acc:</b> Còn</p>
+    <a class="btn" href="https://zalo.me/0911777747" target="_blank">Liên hệ Zalo</a>
+  </div>
+
+<!-- lhyt kid kẹp mu kiếm thánh -->
+  <div class="card" data-category="lienquan">
+    <img src="images/z7773694165097_c2d7e4186a25c03f99322ed71e2226ca.jpg"onclick="openImg(this.src)">
+    <p><b>Giá:</b> 2.400.000 ATM / 2.880.000 Thẻ cào </p>
+    <p><b>Thông tin acc:</b> Trắng thông tin</p>
+    <p><b>Trạng thái acc:</b> Còn</p>
+    <a class="btn" href="https://zalo.me/0911777747" target="_blank">Liên hệ Zalo</a>
+  </div>
+
+
+ <!-- log nhỏ van thần thám -->
+  <div class="card" data-category="lienquan">
+    <img src="images/z7778488976565_745b8d34016005f00f19f69367433f3c.jpg"onclick="openImg(this.src)">
+    <p><b>Giá:</b> 100.000 ATM / 120.000 Thẻ cào</p>
+    <p><b>Thông tin acc:</b> Trắng thông tin</p>
+    <p><b>Trạng thái acc:</b> Còn</p>
+    <a class="btn" href="https://zalo.me/0911777747" target="_blank">Liên hệ Zalo</a>
+  </div>
+<!-- log ngộ xích -->
+  <div class="card" data-category="lienquan">
+    <img src="images/z7778491241282_f29d6ef071bca6b6cbde41b64ba1e545.jpg"onclick="openImg(this.src)">
+    <p><b>Giá:</b> 200.000 ATM / 240.000 Thẻ cào</p>
+    <p><b>Thông tin acc:</b> Trắng thông tin</p>
+    <p><b>Trạng thái acc:</b> Còn</p>
+    <a class="btn" href="https://zalo.me/0911777747" target="_blank">Liên hệ Zalo</a>
+  </div>
+
+
+  <!-- log bilow xịn combo mu -->
+  <div class="card" data-category="lienquan">
+    <img src="images/z7685092497441_43211fd531d320d2e3a2f2f1ba7f83a5.jpg"onclick="openImg(this.src)">
+    <p><b>Giá:</b> 1.200.000 ATM / 1.440.000 Thẻ cào</p>
+    <p><b>Thông tin acc:</b> Trắng thông tin</p>
+    <p><b>Trạng thái acc:</b> Còn</p>
+    <a class="btn" href="https://zalo.me/0911777747" target="_blank">Liên hệ Zalo</a>
+  </div>
+
+
+  <!-- billow kẹp enzo hổ -->
+  <div class="card" data-category="lienquan">
+    <img src="images/z7685092506488_722a765ad0c316e220fe0a6b2dcfd074.jpg"onclick="openImg(this.src)">
+    <p><b>Giá:</b> 900.000 ATM / 1.080.000 Thẻ cào</p>
+    <p><b>Thông tin acc:</b> Trắng thông tin</p>
+    <p><b>Trạng thái acc:</b> Còn</p>
+    <a class="btn" href="https://zalo.me/0911777747" target="_blank">Liên hệ Zalo</a>
+  </div>
+
+  <!-- billow baron triệu vân -->
+<div class="card" data-category="lienquan">
+  <img src="images/z7685092520273_9d9da1e674791b91ddb2a76bb7dbb17e.jpg" onclick="openImg(this.src)">
+  <p><b>Giá:</b> 1.200.000 ATM / 1.440.000 Thẻ cào</p>
+  <p><b>Thông tin acc:</b> Trắng thông tin</p>
+  <p><b>Trạng thái acc:</b> Còn</p>
+  <a class="btn" href="https://zalo.me/0911777747" target="_blank">Liên hệ Zalo</a>
+</div>
+
+<!-- but phuong billow baron -->
+<div class="card" data-category="lienquan">
+  <img src="images/z7685092530751_50490e0f327b0296a766fb8f82b704e7.jpg" onclick="openImg(this.src)">
+  <p><b>Giá:</b> 1.300.000 ATM / 1.560.000 Thẻ cào</p>
+  <p><b>Thông tin acc:</b> Trắng thông tin</p>
+  <p><b>Ghi chú:</b> Rank mùa trước</p>
+  <p><b>Trạng thái acc:</b> Còn</p>
+  <a class="btn" href="https://zalo.me/0911777747" target="_blank">Liên hệ Zalo</a>
+</div>
+
+<!-- billow kẹp triệu vân -->
+<div class="card" data-category="lienquan">
+  <img src="images/z7685092535840_8f6f3eac1dc4f870db78792f5c53ce26.jpg" onclick="openImg(this.src)">
+  <p><b>Giá:</b> 950.000 ATM / 1.140.000 Thẻ cào</p>
+  <p><b>Thông tin acc:</b> Trắng thông tin</p>
+  <p><b>Trạng thái acc:</b> Còn</p>
+  <a class="btn" href="https://zalo.me/0911777747" target="_blank">Liên hệ Zalo</a>
+</div>
+<!-- billow kẹp bijan -->
+<div class="card" data-category="lienquan">
+  <img src="images/z7685092545347_a05d001cca4163f0794174e158622aee.jpg" onclick="openImg(this.src)">
+  <p><b>Giá:</b> 850.000 ATM / 1.020.000 Thẻ cào</p>
+  <p><b>Thông tin acc:</b> Trắng thông tin</p>
+  <p><b>Trạng thái acc:</b> Còn</p>
+  <a class="btn" href="https://zalo.me/0911777747" target="_blank">Liên hệ Zalo</a>
+</div>
+<!-- billow kẹp lau tết -->
+<div class="card" data-category="lienquan">
+  <img src="images/z7685092570437_94caa4a28eb8b27c2a13f2ae008bbe22.jpg" onclick="openImg(this.src)">
+  <p><b>Giá:</b> 750.000 ATM / 900.000 Thẻ cào</p>
+  <p><b>Thông tin acc:</b> Trắng thông tin</p>
+  <p><b>Trạng thái acc:</b> Còn</p>
+  <a class="btn" href="https://zalo.me/0911777747" target="_blank">Liên hệ Zalo</a>
+</div>
+<!-- billow nak lôi mu sv ngộ xích -->
+<div class="card" data-category="lienquan">
+  <img src="images/z7701436062467_6514ee986e621b879a0849b3b9b07b3d.jpg" onclick="openImg(this.src)">
+  <p><b>Giá:</b> 850.000 ATM / 1.020.000 Thẻ cào</p>
+  <p><b>Thông tin acc:</b> Trắng thông tin</p>
+  <p><b>Trạng thái acc:</b> Còn</p>
+  <a class="btn" href="https://zalo.me/0911777747" target="_blank">Liên hệ Zalo</a>
+</div>
+<!-- billow gỗ băng -->
+<div class="card" data-category="lienquan">
+  <img src="images/z7685092576052_2cb88866facb047c8c0faf44a4db4743.jpg" onclick="openImg(this.src)">
+  <p><b>Giá:</b> 650.000 ATM / 780.000 Thẻ cào</p>
+  <p><b>Thông tin acc:</b> Trắng thông tin</p>
+  <p><b>Trạng thái acc:</b> Còn</p>
+  <a class="btn" href="https://zalo.me/0911777747" target="_blank">Liên hệ Zalo</a>
+</div>
+<!-- billow vio 3s -->
+<div class="card" data-category="lienquan">
+  <img src="images/z7768184397582_5bdd7a925556fea3d18c44d7a24d2e3c.jpg" onclick="openImg(this.src)">
+  <p><b>Giá:</b> 750.000 ATM / 900.000 Thẻ cào</p>
+  <p><b>Thông tin acc:</b> Thông tin đẹp đổi được</p>
+  <p><b>Trạng thái acc:</b> Còn</p>
+  <a class="btn" href="https://zalo.me/0911777747" target="_blank">Liên hệ Zalo</a>
+</div>
+<!-- billow vân vio huyết ma -->
+<div class="card" data-category="lienquan">
+  <img src="images/screenshot (48).jpg" onclick="openImg(this.src)">
+  <p><b>Giá:</b> 800.000 ATM / 960.000 Thẻ cào</p>
+  <p><b>Thông tin acc:</b> Trắng thông tin</p>
+  <p><b>Trạng thái acc:</b> Còn</p>
+  <a class="btn" href="https://zalo.me/0911777747" target="_blank">Liên hệ Zalo</a>
+</div>
+<!-- log billow  ngộ tề thiên -->
+<div class="card" data-category="lienquan">
+  <img src="images/z7774897282339_478659c819a6db9298f616c556c41a19.jpg" onclick="openImg(this.src)">
+  <p><b>Giá:</b> 1.000.000 ATM / 1.200.000 Thẻ cào</p>
+  <p><b>Thông tin acc:</b> Thông tin đẹp đổi được</p>
+  <p><b>Trạng thái acc:</b> Còn</p>
+  <a class="btn" href="https://zalo.me/0911777747" target="_blank">Liên hệ Zalo</a>
+</div>
+<!-- hyt tu di volkath mới -->
+<div class="card" data-category="lienquan">
+  <img src="images/z7774842179277_f9e38ecd369fab9e650adaebd9ff1538.jpg" onclick="openImg(this.src)">
+  <p><b>Giá:</b> 850.000 ATM / 1.020.000 Thẻ cào</p>
+  <p><b>Thông tin acc:</b> Trắng thông tin</p>
+  <p><b>Trạng thái acc:</b> Còn</p>
+  <a class="btn" href="https://zalo.me/0911777747" target="_blank">Liên hệ Zalo</a>
+</div>
+<!-- vân minh chung kẹp alian tuyết sơn -->
+<div class="card" data-category="lienquan">
+  <img src="images/z7739182446786_f83bd6e9d38fec7aaa8994c34d48b7f9.jpg" onclick="openImg(this.src)">
+  <p><b>Giá:</b> 530.000 ATM / 640.000 Thẻ cào</p>
+  <p><b>Thông tin acc:</b> Trắng thông tin</p>
+  <p><b>Trạng thái acc:</b> Còn</p>
+  <a class="btn" href="https://zalo.me/0911777747" target="_blank">Liên hệ Zalo</a>
+</div>
+<!-- athur sv -->
+<div class="card" data-category="accreg">
+  <img src="images/z7059429378768_707d814ff1635866c270e2a8564fa664.jpg" onclick="openImg(this.src)">
+  <p><b>Giá:</b> 80.000 ATM / 100.000 Thẻ cào</p>
+  <p><b>Thông tin acc:</b> Trắng thông tin</p>
+  <p><b>Trạng thái acc:</b> Còn</p>
+  <a class="btn" href="https://zalo.me/0911777747" target="_blank">Liên hệ Zalo</a>
+</div>
+<!-- erin -->
+<div class="card" data-category="accreg">
+  <img src="images/z7132612740118_331ffe654ca71c7b90088ed1c86319f6.jpg" onclick="openImg(this.src)">
+  <p><b>Giá:</b> 90.000 ATM / 110.000 Thẻ cào</p>
+  <p><b>Thông tin acc:</b> Trắng thông tin</p>
+  <p><b>Trạng thái acc:</b> Còn</p>
+  <a class="btn" href="https://zalo.me/0911777747" target="_blank">Liên hệ Zalo</a>
+</div>
+<!-- flo âm nhạc  -->
+<div class="card" data-category="accreg">
+  <img src="images/20db03d744ecceb297fd1.jpg" onclick="openImg(this.src)">
+  <p><b>Giá:</b> 70.000 ATM / 90.000 Thẻ cào</p>
+  <p><b>Thông tin acc:</b> Trắng thông tin</p>
+  <p><b>Trạng thái acc:</b> Còn</p>
+  <a class="btn" href="https://zalo.me/0911777747" target="_blank">Liên hệ Zalo</a>
+</div>
+<!-- tu tiêu dao -->
+<div class="card" data-category="accreg">
+  <img src="images/29a551e1f4397e6727281.jpg" onclick="openImg(this.src)">
+  <p><b>Giá:</b> 100.000 ATM / 120.000 Thẻ cào</p>
+  <p><b>Thông tin acc:</b> Trắng thông tin</p>
+  <p><b>Trạng thái acc:</b> Còn</p>
+  <a class="btn" href="https://zalo.me/0911777747" target="_blank">Liên hệ Zalo</a>
+</div>
+<!-- elsu sgtt -->
+<div class="card" data-category="accreg">
+  <img src="images/z7037116660726_fe1d484b67a3f89e9deeb4413d277f9f.jpg" onclick="openImg(this.src)">
+  <p><b>Giá:</b> 170.000 ATM / 210.000 Thẻ cào</p>
+  <p><b>Thông tin acc:</b> Trắng thông tin</p>
+  <p><b>Trạng thái acc:</b> Còn</p>
+  <a class="btn" href="https://zalo.me/0911777747" target="_blank">Liên hệ Zalo</a>
+</div>
+<!-- hyt tu di kẹp vợ người ta -->
+<div class="card" data-category="accreg">
+  <img src="images/z7739217364588_01032ecf0d57f524eae1970a512538d1.jpg" onclick="openImg(this.src)">
+  <p><b>Giá:</b> 750.000 ATM / 900.000 Thẻ cào</p>
+  <p><b>Thông tin acc:</b> Trắng thông tin</p>
+  <p><b>Trạng thái acc:</b> Còn</p>
+  <a class="btn" href="https://zalo.me/0911777747" target="_blank">Liên hệ Zalo</a>
+</div>
+<!-- bijan kình thiên -->
+<div class="card" data-category="accreg">
+  <img src="images/z7501588466629_416610efd1af0c6ad6cf4d001333569d.jpg" onclick="openImg(this.src)">
+  <p><b>Giá:</b> 300.000 ATM / 360.000 Thẻ cào</p>
+  <p><b>Thông tin acc:</b> Trắng thông tin</p>
+  <p><b>Trạng thái acc:</b> Còn</p>
+  <a class="btn" href="https://zalo.me/0911777747" target="_blank">Liên hệ Zalo</a>
+</div>
+<!-- triệu vân kỵ sĩ -->
+<div class="card" data-category="accreg">
+  <img src="images/6177c2098f60053e5c7118.jpg" onclick="openImg(this.src)">
+  <p><b>Giá:</b> 80.000 ATM / 100.000 Thẻ cào</p>
+  <p><b>Thông tin acc:</b> Trắng thông tin</p>
+  <p><b>Trạng thái acc:</b> Còn</p>
+  <a class="btn" href="https://zalo.me/0911777747" target="_blank">Liên hệ Zalo</a>
+</div>
+<!-- aduin bạch vệ -->
+<div class="card" data-category="accreg">
+  <img src="images/49746476-e535-487e-949f-103a5d2705c2.jpg" onclick="openImg(this.src)">
+  <p><b>Giá:</b> 120.000 ATM / 150.000 Thẻ cào</p>
+  <p><b>Thông tin acc:</b> Trắng thông tin</p>
+  <p><b>Trạng thái acc:</b> Còn</p>
+  <a class="btn" href="https://zalo.me/0911777747" target="_blank">Liên hệ Zalo</a>
+</div>
+<!-- vân minh chung -->
+<div class="card" data-category="accreg">
+  <img src="images/z7712458232409_47324c5dd89e46eb221b6dc66ab1ae46.jpg" onclick="openImg(this.src)">
+  <p><b>Giá:</b> 450.000 ATM / 540.000 Thẻ cào</p>
+  <p><b>Thông tin acc:</b> Trắng thông tin</p>
+  <p><b>Trạng thái acc:</b> Còn</p>
+  <a class="btn" href="https://zalo.me/0911777747" target="_blank">Liên hệ Zalo</a>
+</div>
+<!-- veres 3s -->
+<div class="card" data-category="accreg">
+  <img src="images/z7580021929306_0ed90b664aa873f0964586ea35fe4c00.jpg" onclick="openImg(this.src)">
+  <p><b>Giá:</b> 300.000 ATM / 360.000 Thẻ cào</p>
+  <p><b>Thông tin acc:</b> Trắng thông tin</p>
+  <p><b>Phụ kiện:</b> Đầy đủ</p>
+  <p><b>Trạng thái acc:</b> Còn</p>
+  <a class="btn" href="https://zalo.me/0911777747" target="_blank">Liên hệ Zalo</a>
+</div>
+<!-- tel tân niên -->
+<div class="card" data-category="accreg">
+  <img src="images/z7386628226376_001_f7b6d084d81fe5a02020f2034c342df6.jpg" onclick="openImg(this.src)">
+  <p><b>Giá:</b> 300.000 ATM / 360.000 Thẻ cào</p>
+  <p><b>Thông tin acc:</b> Trắng thông tin</p>
+  <p><b>Trạng thái acc:</b> Còn</p>
+  <a class="btn" href="https://zalo.me/0911777747" target="_blank">Liên hệ Zalo</a>
+</div>
+<!-- ryo smr -->
+<div class="card" data-category="accreg">
+  <img src="images/z7580032322653_7a1c0fc5bae18ab17874e732dc8a79de.jpg" onclick="openImg(this.src)">
+  <p><b>Giá:</b> 200.000 ATM / 240.000 Thẻ cào</p>
+  <p><b>Thông tin acc:</b> Trắng thông tin</p>
+  <p><b>Trạng thái acc:</b> Còn</p>
+  <a class="btn" href="https://zalo.me/0911777747" target="_blank">Liên hệ Zalo</a>
+</div>
+<!-- vio huyết ma -->
+<div class="card" data-category="accreg">
+  <img src="images/z7721992949812_4b66ca704ba1cbc4000d08b054c150a6.jpg" onclick="openImg(this.src)">
+  <p><b>Giá:</b> 200.000 ATM / 240.000 Thẻ cào</p>
+  <p><b>Thông tin acc:</b> Trắng thông tin</p>
+  <p><b>Trạng thái acc:</b> Còn</p>
+  <a class="btn" href="https://zalo.me/0911777747" target="_blank">Liên hệ Zalo</a>
+</div>
+<!-- yena 0 nút kẹp ngộ xích -->
+<div class="card" data-category="accreg">
+  <img src="images/z7724993522718_302d385da646088b68084f9b28829a0d.jpg" onclick="openImg(this.src)">
+  <p><b>Giá:</b> 230.000 ATM / 280.000 Thẻ cào</p>
+  <p><b>Thông tin acc:</b> Trắng thông tin</p>
+  <p><b>Trạng thái acc:</b> Còn</p>
+  <a class="btn" href="https://zalo.me/0911777747" target="_blank">Liên hệ Zalo</a>
+</div>
+<!-- lau tết kẹp phi thiên -->
+<div class="card" data-category="accreg">
+  <img src="images/z7696344205250_3a1f82a549ff4d28f3e0c3637c5c7c03.jpg" onclick="openImg(this.src)">
+  <p><b>Giá:</b> 450.000 ATM / 540.000 Thẻ cào</p>
+  <p><b>Thông tin acc:</b> Trắng thông tin</p>
+  <p><b>Trạng thái acc:</b> Còn</p>
+  <a class="btn" href="https://zalo.me/0911777747" target="_blank">Liên hệ Zalo</a>
+</div>
+<!-- nak lôi -->
+<div class="card" data-category="accreg">
+  <img src="images/34a839cafde877b62ef9.jpg" onclick="openImg(this.src)">
+  <p><b>Giá:</b> 300.000 ATM / 360.000 Thẻ cào</p>
+  <p><b>Thông tin acc:</b> Trắng thông tin</p>
+  <p><b>Trạng thái acc:</b> Còn</p>
+  <a class="btn" href="https://zalo.me/0911777747" target="_blank">Liên hệ Zalo</a>
+</div>
+<!-- raz thái -->
+<div class="card" data-category="accreg">
+  <img src="images/2967672834482063041.jpg" onclick="openImg(this.src)">
+  <p><b>Giá:</b> 100.000 ATM / 120.000 Thẻ cào</p>
+  <p><b>Thông tin acc:</b> Trắng thông tin</p>
+  <p><b>Trạng thái acc:</b> Còn</p>
+  <a class="btn" href="https://zalo.me/0911777747" target="_blank">Liên hệ Zalo</a>
+</div>
+<!-- tulen chí tôn -->
+<div class="card" data-category="accreg">
+  <img src="images/z7497925390265_4c0cafada484598891e51ecdaeaa4168.jpg" onclick="openImg(this.src)">
+  <p><b>Giá:</b> 300.000 ATM / 360.000 Thẻ cào</p>
+  <p><b>Thông tin acc:</b> Trắng thông tin</p>
+  <p><b>Trạng thái acc:</b> Còn</p>
+  <a class="btn" href="https://zalo.me/0911777747" target="_blank">Liên hệ Zalo</a>
+</div>
+<!-- van bậc 5 -->
+<div class="card" data-category="accreg">
+  <img src="images/z7729514828510_f4e7c801942f330eddbf3f5a3b5a5b86.jpg" onclick="openImg(this.src)">
+  <p><b>Giá:</b> 700.000 ATM / 840.000 Thẻ cào</p>
+  <p><b>Thông tin acc:</b> Thông tin đẹp đổi được</p>
+  <p><b>Mô tả:</b> Van đã lên 5 đã có biến về</p>
+  <p><b>Trạng thái acc:</b> Đã bán</p>
+  <a class="btn" href="https://zalo.me/0911777747" target="_blank">Liên hệ Zalo</a>
+</div>
+<!-- hyt tu di -->
+<div class="card" data-category="accreg">
+  <img src="images/z7623861379474_de9a40ac9228dce75d411ddada01cd5c.jpg" onclick="openImg(this.src)">
+  <p><b>Giá:</b> 650.000 ATM / 780.000 Thẻ cào</p>
+  <p><b>Thông tin acc:</b> Trắng thông tin</p>
+  <p><b>Trạng thái acc:</b> Còn</p>
+  <a class="btn" href="https://zalo.me/0911777747" target="_blank">Liên hệ Zalo</a>
+</div>
+<!-- nak 5 -->
+<div class="card" data-category="accreg">
+  <img src="images/z7739193044808_793996491a7d767983484fe20d8be3b4.jpg" onclick="openImg(this.src)">
+  <p><b>Giá:</b> 400.000 ATM / 480.000 Thẻ cào</p>
+  <p><b>Thông tin acc:</b> Trắng thông tin</p>
+  <p><b>Mô tả:</b> Đã nâng full mọi thứ</p>
+  <p><b>Trạng thái acc:</b> Còn</p>
+  <a class="btn" href="https://zalo.me/0911777747" target="_blank">Liên hệ Zalo</a>
+</div>
+<!-- toro tử lôi -->
+<div class="card" data-category="accreg">
+  <img src="images/z7572078776456_74962fd3b10f57d07b2f417033bf2236.jpg" onclick="openImg(this.src)">
+  <p><b>Giá:</b> 150.000 ATM / 180.000 Thẻ cào</p>
+  <p><b>Thông tin acc:</b> Trắng thông tin</p>
+  <p><b>Trạng thái acc:</b> Còn</p>
+  <a class="btn" href="https://zalo.me/0911777747" target="_blank">Liên hệ Zalo</a>
+</div>
+<!-- ngộ tân niên -->
+<div class="card" data-category="accreg">
+  <img src="images/z7580375077488_d972b3de0819a28405e0c4be23de6b53.jpg" onclick="openImg(this.src)">
+  <p><b>Giá:</b> 80.000 ATM / 100.000 Thẻ cào</p>
+  <p><b>Thông tin acc:</b> Trắng thông tin</p>
+  <p><b>Trạng thái acc:</b> Còn</p>
+  <a class="btn" href="https://zalo.me/0911777747" target="_blank">Liên hệ Zalo</a>
+</div>
+<!-- combo mu vân lavi -->
+<div class="card" data-category="accreg">
+  <img src="images/z7781385929652_9267e1282bb05f861989e715a2d96eb9.jpg" onclick="openImg(this.src)">
+  <p><b>Giá:</b> 200.000 ATM / 240.000 Thẻ cào</p>
+  <p><b>Thông tin acc:</b> Trắng thông tin</p>
+  <p><b>Trạng thái acc:</b> Còn</p>
+  <a class="btn" href="https://zalo.me/0911777747" target="_blank">Liên hệ Zalo</a>
+</div>
+<!-- airi tuyet sac -->
+<div class="card" data-category="accreg">
+  <img src="images/z7781385933953_33a18d0224f7b5f9addfcc8a0ddd39be.jpg" onclick="openImg(this.src)">
+  <p><b>Giá:</b> 100.000 ATM / 120.000 Thẻ cào</p>
+  <p><b>Thông tin acc:</b> Trắng thông tin</p>
+  <p><b>Trạng thái acc:</b> Còn</p>
+  <a class="btn" href="https://zalo.me/0911777747" target="_blank">Liên hệ Zalo</a>
+</div>
+<!-- nata yeu hau -->
+<div class="card" data-category="accreg">
+  <img src="images/z7781385937979_6ccc3cf0bd8c5d8eb42f2a5fcb67dc1a.jpg" onclick="openImg(this.src)">
+  <p><b>Giá:</b> 40.000 ATM / 50.000 Thẻ cào</p>
+  <p><b>Thông tin acc:</b> Trắng thông tin</p>
+  <p><b>Trạng thái acc:</b> Còn</p>
+  <a class="btn" href="https://zalo.me/0911777747" target="_blank">Liên hệ Zalo</a>
+</div>
+<!-- omen tet -->
+<div class="card" data-category="accreg">
+  <img src="images/z7783716737395_432464e0f51064d7b5124bcb59a5f595.jpg" onclick="openImg(this.src)">
+  <p><b>Giá:</b> 330.000 ATM / 400.000 Thẻ cào</p>
+  <p><b>Thông tin acc:</b> Trắng thông tin</p>
+  <p><b>Trạng thái acc:</b> Còn</p>
+  <p><b>Phụ kiện:</b> Đầy đủ</p>
+  <a class="btn" href="https://zalo.me/0911777747" target="_blank">Liên hệ Zalo</a>
+</div>
+<!-- combo hyt elsu quilen -->
+<div class="card" data-category="accreg">
+  <img src="images/z7783716738369_bcfe2a0dcd74d85f2c35c2597d167b5c.jpg" onclick="openImg(this.src)">
+  <p><b>Giá:</b> 350.000 ATM / 420.000 Thẻ cào</p>
+  <p><b>Thông tin acc:</b> Trắng thông tin</p>
+  <p><b>Trạng thái acc:</b> Còn</p>
+  <a class="btn" href="https://zalo.me/0911777747" target="_blank">Liên hệ Zalo</a>
+</div>
+<!-- da thoi khong -->
+<div class="card" data-category="accreg">
+  <img src="images/z7783716742721_b56cb47aabfa851843275f21a381cb01.jpg" onclick="openImg(this.src)">
+  <p><b>Giá:</b> 150.000 ATM / 180.000 Thẻ cào</p>
+  <p><b>Thông tin acc:</b> Trắng thông tin</p>
+  <p><b>Trạng thái acc:</b> Còn</p>
+  <a class="btn" href="https://zalo.me/0911777747" target="_blank">Liên hệ Zalo</a>
+</div>
+<!-- alian tuyet son -->
+<div class="card" data-category="accreg">
+  <img src="images/z7783716742936_c90cd6effdc60dc29c77f1ca311a3f39.jpg" onclick="openImg(this.src)">
+  <p><b>Giá:</b> 150.000 ATM / 180.000 Thẻ cào</p>
+  <p><b>Thông tin acc:</b> Trắng thông tin</p>
+  <p><b>Trạng thái acc:</b> Còn</p>
+  <a class="btn" href="https://zalo.me/0911777747" target="_blank">Liên hệ Zalo</a>
+</div>
+<!-- bijan co giap -->
+<div class="card" data-category="accreg">
+  <img src="images/z7783716750932_de7666c3ef27b944594391f9f4942b9b.jpg" onclick="openImg(this.src)">
+  <p><b>Giá:</b> 100.000 ATM / 120.000 Thẻ cào</p>
+  <p><b>Thông tin acc:</b> Trắng thông tin</p>
+  <p><b>Trạng thái acc:</b> Còn</p>
+  <a class="btn" href="https://zalo.me/0911777747" target="_blank">Liên hệ Zalo</a>
+</div>
+<!-- veres kimono -->
+<div class="card" data-category="accreg">
+  <img src="images/9054d6b7-f9fd-4122-93e5-a63129aed0cb.jpg" onclick="openImg(this.src)">
+  <p><b>Giá:</b> 150.000 ATM / 180.000 Thẻ cào</p>
+  <p><b>Thông tin acc:</b> Trắng thông tin</p>
+  <p><b>Trạng thái acc:</b> Còn</p>
+  <a class="btn" href="https://zalo.me/0911777747" target="_blank">Liên hệ Zalo</a>
+</div>
+<!-- gidu xich long -->
+<div class="card" data-category="accreg">
+  <img src="images/z7783848051311_3ec7e2d62cda4a1e33de616cdb481566.jpg" onclick="openImg(this.src)">
+  <p><b>Giá:</b> 150.000 ATM / 180.000 Thẻ cào</p>
+  <p><b>Thông tin acc:</b> Trắng thông tin</p>
+  <p><b>Trạng thái acc:</b> Còn</p>
+  <a class="btn" href="https://zalo.me/0911777747" target="_blank">Liên hệ Zalo</a>
+</div>
+<!-- liu thien hau -->
+<div class="card" data-category="accreg">
+  <img src="images/z7783848039967_8808b0f3113335529e2728bfc1d05d13.jpg" onclick="openImg(this.src)">
+  <p><b>Giá:</b> 170.000 ATM / 210.000 Thẻ cào</p>
+  <p><b>Thông tin acc:</b> Trắng thông tin</p>
+  <p><b>Trạng thái acc:</b> Còn</p>
+  <a class="btn" href="https://zalo.me/0911777747" target="_blank">Liên hệ Zalo</a>
+</div>
+<!-- yena wave -->
+<div class="card" data-category="accreg">
+  <img src="images/z7783848031375_3922d49f72cde3d3e334853659e3025e.jpg" onclick="openImg(this.src)">
+  <p><b>Giá:</b> 100.000 ATM / 120.000 Thẻ cào</p>
+  <p><b>Thông tin acc:</b> Trắng thông tin</p>
+  <p><b>Trạng thái acc:</b> Còn</p>
+  <a class="btn" href="https://zalo.me/0911777747" target="_blank">Liên hệ Zalo</a>
+</div>
+<!-- bijan kinh thien kep omen dao -->
+<div class="card" data-category="accreg">
+  <img src="images/z7783848044123_95af4b142bee4f332cac6c5e7dde29a7.jpg" onclick="openImg(this.src)">
+  <p><b>Giá:</b> 350.000 ATM / 420.000 Thẻ cào</p>
+  <p><b>Thông tin acc:</b> Trắng thông tin</p>
+  <p><b>Trạng thái acc:</b> Còn</p>
+  <a class="btn" href="https://zalo.me/0911777747" target="_blank">Liên hệ Zalo</a>
+</div>
+<!-- ngo tan nien kep stuad -->
+<div class="card" data-category="lienquan">
+  <img src="images/z7783848029462_5073c47a04f4e4ea3bedf0759cacb2a2.jpg" onclick="openImg(this.src)">
+  <p><b>Giá:</b> 100.000 ATM / 120.000 Thẻ cào</p>
+  <p><b>Thông tin acc:</b> Trắng thông tin</p>
+  <p><b>Trạng thái acc:</b> Còn</p>
+  <a class="btn" href="https://zalo.me/0911777747" target="_blank">Liên hệ Zalo</a>
+</div>
+<!-- kera nezuko -->
+<div class="card" data-category="accreg">
+  <img src="images/z7780423189115_5dc07bd6df25fb61441a061c4720df29.jpg" onclick="openImg(this.src)">
+  <p><b>Giá:</b> 850.000 ATM / 1.020.000 Thẻ cào</p>
+  <p><b>Thông tin acc:</b> Trắng thông tin</p>
+  <p><b>Trạng thái acc:</b> Còn</p>
+  <a class="btn" href="https://zalo.me/0911777747" target="_blank">Liên hệ Zalo</a>
+</div>
+<!-- reg baron -->
+<div class="card" data-category="accreg">
+  <img src="images/z7783878164567_6c93533a274e350944fde96c0772b216.jpg" onclick="openImg(this.src)">
+  <p><b>Giá:</b> 450.000 ATM / 540.000 Thẻ cào</p>
+  <p><b>Thông tin acc:</b> Trắng thông tin</p>
+  <p><b>Nút bấm:</b> Không</p>
+  <p><b>Trạng thái acc:</b> Còn</p>
+  <a class="btn" href="https://zalo.me/0911777747" target="_blank">Liên hệ Zalo</a>
+</div>
+<!-- reg billow -->
+<div class="card" data-category="accreg">
+  <img src="images/z7783878167762_7848c9957f18db512ae735258f5e614c.jpg" onclick="openImg(this.src)">
+  <p><b>Giá:</b> 450.000 ATM / 540.000 Thẻ cào</p>
+  <p><b>Thông tin acc:</b> Trắng thông tin</p>
+  <p><b>Nút bấm:</b> Có</p>
+  <p><b>Trạng thái acc:</b> Còn</p>
+  <a class="btn" href="https://zalo.me/0911777747" target="_blank">Liên hệ Zalo</a>
+</div>
+<!-- reg volkath -->
+<div class="card" data-category="accreg">
+  <img src="images/z7708470675096_3a48719bdc921572aed61ebef70503b1.jpg" onclick="openImg(this.src)">
+  <p><b>Giá:</b> 370.000 ATM / 450.000 Thẻ cào</p>
+  <p><b>Thông tin acc:</b> Trắng thông tin</p>
+  <p><b>Nút bấm:</b> Có</p>
+  <p><b>Trạng thái acc:</b> Còn</p>
+  <a class="btn" href="https://zalo.me/0911777747" target="_blank">Liên hệ Zalo</a>
+</div>
+<!-- log nho nak loi -->
+<div class="card" data-category="lienquan">
+  <img src="images/69f6b476687bde5dcf7edf73.jpg" onclick="openImg(this.src)">
+  <p><b>Giá:</b> 300.000 ATM / 360.000 Thẻ cào</p>
+  <p><b>Thông tin acc:</b> Trắng thông tin</p>
+  <p><b>Trạng thái acc:</b> Còn</p>
+  <a class="btn" href="https://zalo.me/0911777747" target="_blank">Liên hệ Zalo</a>
+</div>
+<!-- reg flo ho phach -->
+<div class="card" data-category="accreg">
+  <img src="images/z7785720202595_2862a700288ebefb3f66843c1d85693a.jpg" onclick="openImg(this.src)">
+  <p><b>Giá:</b> 180.000 ATM / 220.000 Thẻ cào</p>
+  <p><b>Thông tin acc:</b> Trắng thông tin</p>
+  <p><b>Nút bấm:</b> Có</p>
+  <p><b>Trạng thái acc:</b> Còn</p>
+  <p><b>Mô tả thêm:</b> Acc không kẹp skin tinh hệ giá: 150.000 ATM/ 180.000 Thẻ cào </p>
+  <a class="btn" href="https://zalo.me/0911777747" target="_blank">Liên hệ Zalo</a>
+</div>
+
+<script>
+function filterAcc(category, btn) {
+  const cards = document.querySelectorAll('.card');
+  const buttons = document.querySelectorAll('.menu button');
+
+  cards.forEach(card => {
+    if (card.getAttribute('data-category') === category) {
+      card.style.display = 'block';
+    } else {
+      card.style.display = 'none';
+    }
+  });
+
+  buttons.forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+}
+
+// 👉 mặc định load Liên Quân
+window.onload = function() {
+  const firstBtn = document.querySelector('.menu button');
+  filterAcc('lienquan', firstBtn);
+};
+function getPrice(card) {
+  const text = card.innerText;
+  const match = text.match(/Giá:\s*([\d\.]+)/);
+  return match ? parseInt(match[1].replace(/\./g, '')) : 0;
+}
+
+function sortAcc(type) {
+  const grid = document.querySelector('.grid');
+  const cards = Array.from(grid.children);
+
+  if (type === "high") {
+    cards.sort((a, b) => getPrice(b) - getPrice(a));
+  } 
+  else if (type === "low") {
+    cards.sort((a, b) => getPrice(a) - getPrice(b));
+  } 
+  else {
+    cards.sort(() => Math.random() - 0.5);
+  }
+
+  cards.forEach(card => grid.appendChild(card));
+}
+// hiện nút khi cuộn xuống
+window.onscroll = function() {
+  const btn = document.getElementById("topBtn");
+  if (document.documentElement.scrollTop > 200) {
+    btn.style.display = "block";
+  } else {
+    btn.style.display = "none";
+  }
+};
+
+// cuộn mượt lên đầu
+function scrollToTop() {
+  window.scrollTo({
+    top: 0,
+    behavior: "smooth"
+  });
+}
+</script>
+
+</body>
+</html>
+<script>
+function openImg(src) {
+  document.getElementById("imgModal").style.display = "flex";
+  document.getElementById("modalImg").src = src;
+}
+
+function closeImg() {
+  document.getElementById("imgModal").style.display = "none";
+}
+</script>
